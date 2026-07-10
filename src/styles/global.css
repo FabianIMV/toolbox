@@ -1,0 +1,349 @@
+:root {
+  --bg: #0f1513;
+  --bg-deep: #0a0f0e;
+  --surface: #18211e;
+  --surface-2: #1f2b27;
+  --line: #2c3a35;
+  --ink: #ede4d3;
+  --muted: #90a49b;
+  --brass: #d9a05b;
+  --brass-soft: rgba(217, 160, 91, 0.16);
+
+  font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(120% 100% at 50% 0%, #16211d 0%, var(--bg) 45%, var(--bg-deep) 100%);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brass);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Landing ---------- */
+
+.landing {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.landing__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.landing__header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.landing__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.landing__title .tick {
+  color: var(--brass);
+}
+
+.landing__subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+}
+
+.landing__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 2;
+  animation: hint-pulse 2.4s ease-in-out infinite;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Menú accesible de herramientas (equivalente DOM de los objetos 3D) */
+.tooldock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1.1rem;
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 21, 19, 0.72);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  max-width: min(94vw, 880px);
+}
+
+.tooldock__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.tooldock__btn:hover {
+  background: var(--brass-soft);
+  border-color: var(--line);
+  transform: translateY(-1px);
+}
+
+.tooldock__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent, var(--brass));
+  box-shadow: 0 0 8px var(--accent, var(--brass));
+}
+
+/* Overlay de transición al entrar a una herramienta */
+.veil {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-deep);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+  z-index: 10;
+}
+
+.veil--on {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.loader {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* ---------- Shell de herramienta ---------- */
+
+.tool {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tool__bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(15, 21, 19, 0.85);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.tool__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.tool__back:hover {
+  color: var(--ink);
+  border-color: var(--brass);
+}
+
+.tool__name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.tool__name .dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.5rem;
+  background: var(--accent, var(--brass));
+  box-shadow: 0 0 10px var(--accent, var(--brass));
+}
+
+.tool__tagline {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tool__body {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+/* Placeholder "en construcción" */
+.wip {
+  max-width: 540px;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.wip__badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--brass-soft);
+  color: var(--brass);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.wip h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.wip p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+}
+
+.wip__stack {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.wip__chip {
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+/* Etiquetas HTML dentro de la escena 3D */
+.charm-label {
+  transform: translate(-50%, 0);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(10, 15, 14, 0.82);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.charm-label b {
+  color: var(--accent, var(--brass));
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .landing__hint {
+    bottom: 7.5rem;
+  }
+
+  .tooldock {
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing__hint {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .veil {
+    transition: none;
+  }
+}
