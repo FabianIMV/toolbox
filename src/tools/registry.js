@@ -39,7 +39,7 @@ export const TOOLS = [
       'Pizarra infinita para bocetos y diagramas, con formas, flechas y texto.',
     accent: '#8bd450',
     glyph: 'squiggle',
-    stack: ['Excalidraw'],
+    stack: ['Canvas API'],
   },
   {
     id: 'prosa',

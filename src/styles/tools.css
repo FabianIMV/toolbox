@@ -1,0 +1,394 @@
+/* ---------- Estilos compartidos de las herramientas ---------- */
+
+.tool__body--full {
+  display: block;
+  place-items: initial;
+  padding: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar__spacer {
+  flex: 1;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.btn:hover {
+  border-color: var(--accent, var(--brass));
+}
+
+.btn--primary {
+  background: var(--accent, var(--brass));
+  border-color: var(--accent, var(--brass));
+  color: #10160f;
+  font-weight: 600;
+}
+
+.btn--primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field select,
+.field input[type='text'],
+.field input[type='number'] {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.field input[type='range'] {
+  accent-color: var(--accent, var(--brass));
+  width: 110px;
+}
+
+.workarea {
+  height: calc(100vh - 3.2rem - 3.4rem);
+  min-height: 320px;
+}
+
+/* ---------- Prosa (markdown) ---------- */
+
+.prosa {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.prosa__editor {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 1.25rem;
+}
+
+.prosa__editor:focus {
+  outline: none;
+}
+
+.prosa__preview {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  line-height: 1.65;
+}
+
+.prosa__preview h1,
+.prosa__preview h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+}
+
+.prosa__preview code {
+  background: var(--surface-2);
+  padding: 0.12rem 0.35rem;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+
+.prosa__preview pre {
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+}
+
+.prosa__preview pre code {
+  background: none;
+  padding: 0;
+}
+
+.prosa__preview blockquote {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent, var(--brass));
+  color: var(--muted);
+}
+
+.prosa__preview table {
+  border-collapse: collapse;
+}
+
+.prosa__preview th,
+.prosa__preview td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+}
+
+.prosa__preview a {
+  color: var(--accent, var(--brass));
+}
+
+.tabswitch {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .prosa {
+    grid-template-columns: 1fr;
+  }
+
+  .prosa[data-tab='editor'] .prosa__preview,
+  .prosa[data-tab='preview'] .prosa__editor {
+    display: none;
+  }
+
+  .tabswitch {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Pulso (secuenciador) ---------- */
+
+.pulso {
+  padding: 1.25rem;
+  overflow-x: auto;
+}
+
+.pulso__grid {
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.pulso__row {
+  display: grid;
+  grid-template-columns: 92px repeat(16, 34px);
+  gap: 6px;
+  align-items: center;
+}
+
+.pulso__label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: right;
+  padding-right: 0.5rem;
+  white-space: nowrap;
+}
+
+.pulso__cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+  padding: 0;
+  transition: background 100ms ease, box-shadow 100ms ease;
+}
+
+.pulso__cell[aria-pressed='true'] {
+  background: var(--row-color, var(--brass));
+  border-color: var(--row-color, var(--brass));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--row-color, var(--brass)) 55%, transparent);
+}
+
+.pulso__cell--beat {
+  border-color: #3d4f49;
+}
+
+.pulso__cell--now {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (max-width: 760px) {
+  .pulso__row {
+    grid-template-columns: 70px repeat(16, 26px);
+  }
+
+  .pulso__cell {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Trazo (pizarra) ---------- */
+
+.trazo {
+  position: relative;
+}
+
+.trazo__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  background: var(--bg-deep);
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* ---------- Lente (imágenes) ---------- */
+
+.lente {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.lente__stage {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    repeating-conic-gradient(#131a18 0% 25%, #0e1412 0% 50%) 0 0 / 22px 22px;
+}
+
+.lente__empty {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  height: 100%;
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ---------- Códice (editor de código) ---------- */
+
+/* ---------- Folio (PDF) ---------- */
+
+.folio {
+  height: auto;
+  min-height: calc(100vh - 3.2rem - 3.4rem);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.folio__card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.folio__card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.folio__card h2 span {
+  color: var(--accent, var(--brass));
+  margin-right: 0.4rem;
+}
+
+.folio__card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.folio__files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.folio__files li {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.folio__files .pages {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.folio__status {
+  font-size: 0.82rem;
+  color: var(--accent, var(--brass));
+  min-height: 1.2em;
+}
+
+input[type='file'].visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

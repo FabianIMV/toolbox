@@ -42,19 +42,28 @@ Detalles técnicos de la escena:
 
 ## Las herramientas
 
-Seis categorías, nombres propios, nada de clones pixel-perfect:
+Seis categorías, nombres propios, nada de clones pixel-perfect — y las seis
+funcionando:
 
-| | Herramienta | Categoría | Motor open source |
-| --- | --- | --- | --- |
-| 🟠 | **Lente** | Editor de imágenes | fabric.js |
-| 🔵 | **Códice** | Editor de código | Monaco Editor |
-| 🔴 | **Pulso** | Secuenciador de audio | Tone.js |
-| 🟢 | **Trazo** | Pizarra y diagramas | Excalidraw |
-| 🟣 | **Prosa** | Editor de markdown | react-markdown |
-| 🩷 | **Folio** | Utilidad de PDF | pdf-lib |
+| | Herramienta | Categoría | Motor open source | Qué hace |
+| --- | --- | --- | --- | --- |
+| 🟠 | **Lente** | Editor de imágenes | fabric.js | Abrir imagen, brillo/contraste/saturación/B&N, capas de texto, exportar PNG |
+| 🔵 | **Códice** | Editor de código | Monaco Editor | El motor de VS Code con tema propio, 7 lenguajes, bundleado local (sin CDN) |
+| 🔴 | **Pulso** | Secuenciador de audio | Tone.js | Step sequencer 16 pasos × 7 pistas, synths 100% procedurales, tempo variable |
+| 🟢 | **Trazo** | Pizarra y diagramas | Canvas API | Dibujo libre con lápiz/goma, colores, deshacer, exportar PNG |
+| 🟣 | **Prosa** | Editor de markdown | react-markdown | Split-view con GFM (tablas, tareas), autoguardado local, descarga .md |
+| 🩷 | **Folio** | Utilidad de PDF | pdf-lib | Combinar, rotar y extraer páginas — todo local, nada sale del navegador |
 
-> Estado: la caja, la navegación y el deploy ya funcionan; las herramientas se
-> están construyendo una por una sobre este esqueleto.
+<details>
+<summary>Capturas de las herramientas</summary>
+
+| | |
+| --- | --- |
+| ![Pulso](docs/tools/pulso.png) | ![Códice](docs/tools/codice.png) |
+| ![Prosa](docs/tools/prosa.png) | ![Lente](docs/tools/lente.png) |
+| ![Trazo](docs/tools/trazo.png) | ![Folio](docs/tools/folio.png) |
+
+</details>
 
 ## Desarrollo
 
@@ -79,6 +88,12 @@ publica a GitHub Pages. Requiere un ajuste único en el repo:
 - [@react-three/fiber](https://github.com/pmndrs/react-three-fiber) y
   [@react-three/drei](https://github.com/pmndrs/drei) (MIT)
 - [React Router](https://reactrouter.com/) (MIT)
+- [fabric.js](http://fabricjs.com/) (MIT) — Lente
+- [Monaco Editor](https://github.com/microsoft/monaco-editor) (MIT) — Códice
+- [Tone.js](https://tonejs.github.io/) (MIT) — Pulso
+- [react-markdown](https://github.com/remarkjs/react-markdown) y
+  [remark-gfm](https://github.com/remarkjs/remark-gfm) (MIT) — Prosa
+- [pdf-lib](https://pdf-lib.js.org/) (MIT) — Folio
 - [Space Grotesk](https://github.com/floriankarsten/space-grotesk) vía
   [Fontsource](https://fontsource.org/) (OFL / MIT)
 

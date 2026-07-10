@@ -11,12 +11,19 @@
   },
   "dependencies": {
     "@fontsource/space-grotesk": "^5.1.0",
+    "@monaco-editor/react": "^4.7.0",
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
+    "fabric": "^7.4.0",
+    "monaco-editor": "^0.55.1",
+    "pdf-lib": "^1.17.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.1.0",
-    "three": "^0.175.0"
+    "remark-gfm": "^4.0.1",
+    "three": "^0.175.0",
+    "tone": "^15.1.22"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
